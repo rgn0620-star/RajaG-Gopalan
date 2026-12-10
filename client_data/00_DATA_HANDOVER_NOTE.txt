@@ -1,0 +1,37 @@
+NORTHSTAR BIOLOGISTICS — OPERATIONS DATA HANDOVER
+Prepared by: Vikram Nair, Senior Operations Analyst
+Date: 2026-12-01 (Snapshot reference date for all exports: 2026-12-01)
+
+Hi FDE Team,
+
+As requested by Meera (VP Operations) after our kickoff call, here is the dump
+of everything our Customer Operations, Quality Assurance, and Finance teams
+currently consult when resolving incoming hospital & distributor tickets.
+
+FOLDER CONTENTS
+---------------
+1. policies_and_sops/
+   Exported straight from our SharePoint "Ops & Compliance Library". Fair warning:
+   some older SOP revisions and archived drafts are still sitting in this folder
+   because Compliance never deletes old files for audit history. Always check
+   document headers, version numbers, and effective dates carefully.
+
+2. structured_exports/
+   Point-in-time CSV/JSON snapshots from our ERP (NetSuite-like), WMS (warehouse
+   lots), CRM (hospital accounts & licences), IoT cold-chain logger portal, and
+   our internal ERP API spec (legacy_erp_api_spec.json).
+
+3. incoming_tickets/
+   A representative 35-ticket sample from our Zendesk + shared Ops inbox
+   (tickets_sample_inbox.jsonl) plus 5 full raw emails (.eml) that illustrate the
+   kinds of urgent, tricky, and sometimes messy messages our desk handles daily.
+
+4. historical_incidents.csv
+   The 12 documented Q3–Q4 2026 operational & compliance incidents that prompted
+   Meera to sponsor this AI initiative ($1.42M total financial/regulatory impact).
+
+Please note: All company names, hospital accounts, products, lot numbers, staff
+names, and financial figures are synthetic training data built for realistic
+enterprise engineering practice.
+
+— Vikram

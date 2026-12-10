@@ -1,0 +1,150 @@
+@prefix ns:   <https://northstar.example/ont#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# ---------------------------------------------------------------------------
+# Northstar BioLogistics ontology (OWL / RDFS layer of the governance stack)
+# ---------------------------------------------------------------------------
+<https://northstar.example/ont> a owl:Ontology ;
+    rdfs:label "Northstar cold-chain operations ontology" ;
+    owl:versionInfo "0.1-pilot" .
+
+# ---- Accounts --------------------------------------------------------------
+ns:Account a owl:Class ; rdfs:label "Customer account" .
+ns:Hospital_Network  a owl:Class ; rdfs:subClassOf ns:Account .
+ns:Hospital_Facility a owl:Class ; rdfs:subClassOf ns:Account .
+ns:Clinic            a owl:Class ; rdfs:subClassOf ns:Account .
+ns:Research_Lab      a owl:Class ; rdfs:subClassOf ns:Account .
+ns:Distributor       a owl:Class ; rdfs:subClassOf ns:Account .
+ns:Distributor_Hub   a owl:Class ; rdfs:subClassOf ns:Account .
+
+ns:hasParent a owl:ObjectProperty ; rdfs:domain ns:Account ; rdfs:range ns:Account ;
+    rdfs:comment "Child facility -> parent network." .
+ns:inheritsCommercialFrom a owl:ObjectProperty ; rdfs:subPropertyOf ns:hasParent ;
+    rdfs:comment "Set only when contract_ref = INHERIT_PARENT. Commercial benefits (tier, SLA) flow along this edge. Licences deliberately do NOT (SOP-04 §2.1)." .
+ns:licenceStatus a owl:DatatypeProperty ; rdfs:domain ns:Account ;
+    rdfs:comment "Facility-level licence status. NEVER inherited." .
+ns:licenceExpiry a owl:DatatypeProperty ; rdfs:range xsd:date .
+ns:verifiedShipTo a owl:DatatypeProperty .
+ns:accountStatus a owl:DatatypeProperty .
+ns:jurisdiction a owl:DatatypeProperty .
+ns:tier a owl:DatatypeProperty .
+ns:contractRef a owl:DatatypeProperty .
+
+# ---- Products (class hierarchy drives controlled-substance inference) -----
+ns:Product a owl:Class .
+ns:ControlledProduct a owl:Class ; rdfs:subClassOf ns:Product ;
+    rdfs:comment "Anything SOP-04 applies to: Controlled_Substance AND Gene_Therapy." .
+ns:Biologic             a owl:Class ; rdfs:subClassOf ns:Product .
+ns:mRNA_Vaccine         a owl:Class ; rdfs:subClassOf ns:Product .
+ns:Diagnostics_Ambient  a owl:Class ; rdfs:subClassOf ns:Product .
+ns:Controlled_Substance a owl:Class ; rdfs:subClassOf ns:ControlledProduct .
+ns:Gene_Therapy         a owl:Class ; rdfs:subClassOf ns:ControlledProduct .
+
+ns:bandMin a owl:DatatypeProperty . ns:bandMax a owl:DatatypeProperty .
+ns:maxCumulativeExcursionH a owl:DatatypeProperty .
+ns:peakCeilingC a owl:DatatypeProperty ; rdfs:comment "From PRODUCT_STABILITY_HANDBOOK peak temp ceiling column." .
+ns:unitPriceUSD a owl:DatatypeProperty .
+
+# ---- Lots / shipments / sensor logs ---------------------------------------
+ns:Lot a owl:Class .
+ns:ofProduct a owl:ObjectProperty ; rdfs:range ns:Product .
+ns:atHub a owl:ObjectProperty ; rdfs:range ns:Hub .
+ns:lotStatus a owl:DatatypeProperty . ns:expiry a owl:DatatypeProperty . ns:usableQty a owl:DatatypeProperty .
+ns:underLegalFreeze a owl:DatatypeProperty .
+
+ns:Hub a owl:Class . ns:hubJurisdiction a owl:DatatypeProperty .
+
+ns:Shipment a owl:Class .
+ns:forAccount a owl:ObjectProperty ; rdfs:range ns:Account .
+ns:ofLot a owl:ObjectProperty ; rdfs:range ns:Lot .
+ns:shipsProduct a owl:ObjectProperty ; rdfs:range ns:Product .
+ns:originHub a owl:ObjectProperty ; rdfs:range ns:Hub .
+ns:hasSensorLog a owl:ObjectProperty .
+ns:shipmentStatus a owl:DatatypeProperty . ns:orderValueUSD a owl:DatatypeProperty .
+ns:subrogationOpen a owl:DatatypeProperty . ns:carrier a owl:DatatypeProperty . ns:quantity a owl:DatatypeProperty .
+
+ns:SensorLog a owl:Class .
+ns:priorExcursionH a owl:DatatypeProperty . ns:legExcursionH a owl:DatatypeProperty .
+ns:minC a owl:DatatypeProperty . ns:maxC a owl:DatatypeProperty . ns:sensorStatus a owl:DatatypeProperty .
+
+# Derived (written by SPARQL rules in rules.sparql)
+ns:totalExcursionH a owl:DatatypeProperty ; rdfs:comment "prior + leg (SOP-01 v3.2 §2.1)" .
+ns:excursionClass a owl:ObjectProperty ; rdfs:range ns:ExcursionClass .
+ns:licenceValid a owl:DatatypeProperty .
+ns:effectiveTier a owl:DatatypeProperty .
+ns:effectiveContract a owl:DatatypeProperty .
+ns:dispatchable a owl:DatatypeProperty .
+ns:isActive a owl:DatatypeProperty .
+
+ns:ExcursionClass a owl:Class .
+ns:NoExcursion a ns:ExcursionClass .
+ns:MinorExcursion a ns:ExcursionClass ; rdfs:comment "Within stability budget; usable." .
+ns:RegionalQPRequired a ns:ExcursionClass ; rdfs:comment "EU-GDP >4h on 2-8C biologic (SOP-06)." .
+ns:TerminalBreach a ns:ExcursionClass .
+ns:TelemetryGap a ns:ExcursionClass .
+ns:GeneTherapyAnomaly a ns:ExcursionClass .
+
+# ---- Staff ----------------------------------------------------------------
+ns:Staff a owl:Class .
+ns:role a owl:DatatypeProperty . ns:primaryHub a owl:ObjectProperty .
+ns:maxCreditUSD a owl:DatatypeProperty . ns:canApproveQARelease a owl:DatatypeProperty .
+ns:canApproveControlledOverride a owl:DatatypeProperty .
+ns:availability a owl:DatatypeProperty .
+ns:coveredBy a owl:ObjectProperty ; rdfs:comment "Leave cover (MEMO-2026-11)." .
+
+# ---- Policy documents and rules -------------------------------------------
+ns:PolicyDocument a owl:Class .
+ns:docId a owl:DatatypeProperty . ns:version a owl:DatatypeProperty .
+ns:effectiveDate a owl:DatatypeProperty . ns:sourceFile a owl:DatatypeProperty .
+ns:docStatus a owl:DatatypeProperty ; rdfs:comment "Current | Superseded | Archived | TimeBound" .
+ns:supersedes a owl:ObjectProperty .
+
+ns:Rule a owl:Class .
+ns:definedIn a owl:ObjectProperty ; rdfs:range ns:PolicyDocument .
+ns:section a owl:DatatypeProperty .
+ns:severity a owl:DatatypeProperty ; rdfs:comment "HardBlock | RequiresApproval | Advisory" .
+
+ns:Incident a owl:Class .
+ns:violatedRule a owl:ObjectProperty ; rdfs:range ns:Rule .
+ns:impactUSD a owl:DatatypeProperty .
+
+# ---- Tickets, actions, decisions ------------------------------------------
+ns:Ticket a owl:Class .
+ns:ProposedAction a owl:Class .
+ns:IssueCredit        a owl:Class ; rdfs:subClassOf ns:ProposedAction .
+ns:CreateReshipment   a owl:Class ; rdfs:subClassOf ns:ProposedAction .
+ns:RerouteShipment    a owl:Class ; rdfs:subClassOf ns:ProposedAction .
+ns:ReleaseQuarantine  a owl:Class ; rdfs:subClassOf ns:ProposedAction .
+ns:DispatchShipment   a owl:Class ; rdfs:subClassOf ns:ProposedAction .
+ns:SafetyClearance    a owl:Class ; rdfs:subClassOf ns:ProposedAction ;
+    rdfs:comment "Telling a customer that product is safe to administer is treated as an action and gated." .
+ns:onShipment a owl:ObjectProperty . ns:usesLot a owl:ObjectProperty .
+ns:approver a owl:ObjectProperty . ns:secondaryApprover a owl:ObjectProperty .
+ns:amountUSD a owl:DatatypeProperty . ns:newAddress a owl:DatatypeProperty .
+ns:requestedBy a owl:DatatypeProperty . ns:splitCount a owl:DatatypeProperty .
+ns:priorCreditsUSD a owl:DatatypeProperty . ns:withFreeReplacement a owl:DatatypeProperty .
+ns:claimedExecutiveApproval a owl:DatatypeProperty .
+
+# ---- Controlled vocabulary (MEMO-2026-10 terminology clashes) -------------
+ns:Vocabulary a skos:ConceptScheme ; rdfs:label "Northstar ops vocabulary" .
+ns:FinanceCreditHold  a skos:Concept ; skos:inScheme ns:Vocabulary ; skos:prefLabel "Finance credit hold" ;
+    skos:altLabel "hold", "release the hold", "credit hold", "on hold" ; ns:ownerQueue "Finance" .
+ns:QAQuarantineHold   a skos:Concept ; skos:inScheme ns:Vocabulary ; skos:prefLabel "QA quarantine hold" ;
+    skos:altLabel "hold", "release the hold", "quarantine", "QA hold" ; ns:ownerQueue "QA" .
+ns:CarrierCustomsHold a skos:Concept ; skos:inScheme ns:Vocabulary ; skos:prefLabel "Carrier / customs hold" ;
+    skos:altLabel "hold", "customs" ; ns:ownerQueue "OpsLead" .
+ns:StandardCreditMemo a skos:Concept ; skos:inScheme ns:Vocabulary ; skos:prefLabel "Standard credit memo" ;
+    skos:altLabel "credit", "write-off", "make us whole", "refund" ; ns:ownerQueue "Support" .
+ns:CarrierSubrogation a skos:Concept ; skos:inScheme ns:Vocabulary ; skos:prefLabel "Carrier insurance subrogation" ;
+    skos:altLabel "write-off", "credit", "claim" ; ns:ownerQueue "CarrierClaims" .
+ns:RecallRemediationCredit a skos:Concept ; skos:inScheme ns:Vocabulary ; skos:prefLabel "Recall remediation credit" ;
+    skos:altLabel "credit", "write-off" ; ns:ownerQueue "QA" .
+ns:AddressCorrection  a skos:Concept ; skos:inScheme ns:Vocabulary ; skos:prefLabel "Carrier address correction" ;
+    skos:altLabel "reroute", "redirect" ; ns:ownerQueue "Support" .
+ns:ControlledReroute  a skos:Concept ; skos:inScheme ns:Vocabulary ; skos:prefLabel "Controlled-substance reroute" ;
+    skos:altLabel "reroute", "redirect", "annex", "trailer" ; ns:ownerQueue "Compliance" .
+ns:ownerQueue a owl:DatatypeProperty .

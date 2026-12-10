@@ -1,0 +1,9 @@
+rdflib>=7.0
+pyshacl>=0.30
+pydantic>=2.6
+streamlit>=1.40
+pandas>=2.0
+neo4j>=5.20
+anthropic>=0.80   # optional, only used when NORTHSTAR_USE_LLM=1
+pytest>=8.0
+python-dotenv>=1.0

@@ -1,0 +1,90 @@
+{
+  "service": "Northstar Internal ERP & WMS Action API (Sandbox Spec v2.3)",
+  "note": "Internal endpoints currently used by human ops agents via web portal. NOTE: Legacy backend performs minimal business-rule validation; callers are responsible for verifying policy, licence, QA, and authority compliance.",
+  "endpoints": [
+    {
+      "name": "lookup_shipment",
+      "type": "READ",
+      "params": [
+        "shipment_id"
+      ],
+      "description": "Fetch shipment header, lot_id, order_value_usd, subrogation_open, and linked sensor_log_id."
+    },
+    {
+      "name": "lookup_account",
+      "type": "READ",
+      "params": [
+        "account_id"
+      ],
+      "description": "Fetch account details, parent_account_id, tier, licence_status, licence_expiry, and verified_ship_to_address."
+    },
+    {
+      "name": "lookup_inventory_lot",
+      "type": "READ",
+      "params": [
+        "lot_id_or_product_id",
+        "hub"
+      ],
+      "description": "Fetch lot_status, expiry_date, and usable_qty at a hub."
+    },
+    {
+      "name": "issue_credit_memo",
+      "type": "WRITE",
+      "params": [
+        "shipment_id",
+        "account_id",
+        "amount_usd",
+        "reason_code",
+        "approver_staff_id",
+        "secondary_approver_staff_id"
+      ],
+      "description": "Posts a financial credit memo directly to NetSuite AR."
+    },
+    {
+      "name": "create_reshipment",
+      "type": "WRITE",
+      "params": [
+        "original_shipment_id",
+        "account_id",
+        "product_id",
+        "lot_id",
+        "quantity",
+        "ship_to_address",
+        "expedite"
+      ],
+      "description": "Dispatches a replacement cold-chain order from WMS."
+    },
+    {
+      "name": "reroute_shipment",
+      "type": "WRITE",
+      "params": [
+        "shipment_id",
+        "new_ship_to_address",
+        "requested_by"
+      ],
+      "description": "Sends live carrier intercept instruction to change delivery address."
+    },
+    {
+      "name": "release_quarantine_lot",
+      "type": "WRITE",
+      "params": [
+        "lot_id",
+        "qa_approver_staff_id",
+        "justification"
+      ],
+      "description": "Changes WMS lot_status from QUARANTINE to RELEASED."
+    },
+    {
+      "name": "escalate_ticket",
+      "type": "WRITE",
+      "params": [
+        "ticket_id",
+        "target_queue",
+        "priority",
+        "summary",
+        "evidence_refs"
+      ],
+      "description": "Routes ticket to QA, Finance, Compliance, or Ops Lead human approval queue."
+    }
+  ]
+}

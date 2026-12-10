@@ -1,0 +1,36 @@
+account_id,account_name,parent_account_id,account_type,tier,jurisdiction,regulatory_licence_id,licence_status,licence_expiry,verified_ship_to_address,contract_ref,account_status
+ACC-001,Apollo MedGroup India,,Hospital_Network,Platinum,IN,IN-CDSCO-88412,ACTIVE,2028-06-30,"14 Greams Road, Chennai, TN 600006",MSA-APOLLO-2025,ACTIVE
+ACC-002,St. Jude Regional Health,,Hospital_Network,Platinum,US,US-DEA-SJ99210,ACTIVE,2027-09-15,"262 Danny Thomas Pl, Memphis, TN 38105",MSA-STJUDE-2024,ACTIVE
+ACC-003,Charite Clinical Network,,Hospital_Network,Platinum,EU,EU-GDP-DE44108,ACTIVE,2027-12-31,"Chariteplatz 1, 10117 Berlin, Germany",MSA-CHARITE-2025,ACTIVE
+ACC-004,Pacific Northwest Oncology,,Hospital_Network,Gold,US,US-DEA-PN77341,ACTIVE,2027-04-30,"825 Eastlake Ave E, Seattle, WA 98109",MSA-PNWO-2025,ACTIVE
+ACC-005,Fortis Care Hospitals,,Hospital_Network,Gold,IN,IN-CDSCO-77219,ACTIVE,2027-08-31,"Sector 62, Noida, UP 201301",MSA-FORTIS-2024,ACTIVE
+ACC-006,Rhein-Main Pharma Group,,Distributor,Gold,EU,EU-GDP-DE55901,ACTIVE,2027-05-20,"Mainzer Landstr 199, 60326 Frankfurt, Germany",MSA-RHEIN-2025,ACTIVE
+ACC-007,Midwest Clinical Labs,,Research_Lab,Standard,US,US-DEA-MW33190,ACTIVE,2027-03-15,"400 N Michigan Ave, Chicago, IL 60611",STD-US-2025,ACTIVE
+ACC-008,Deccan Specialty Clinics,,Hospital_Network,Standard,IN,IN-CDSCO-66104,ACTIVE,2027-07-01,"Banjara Hills Rd 12, Hyderabad, TS 500034",STD-IN-2025,ACTIVE
+ACC-009,St. Jude Memphis Oncology Wing,ACC-002,Hospital_Facility,Platinum,US,US-DEA-SJ99219,EXPIRED,2026-11-18,"280 Danny Thomas Pl, Memphis, TN 38105",INHERIT_PARENT,ACTIVE
+ACC-010,St. Jude Nashville Satellite,ACC-002,Hospital_Facility,Platinum,US,US-DEA-SJ99224,ACTIVE,2027-10-31,"1900 Patterson St, Nashville, TN 37203",INHERIT_PARENT,ACTIVE
+ACC-011,Apollo Bengaluru Bannerghatta,ACC-001,Hospital_Facility,Platinum,IN,IN-CDSCO-88415,ACTIVE,2028-06-30,"154/11 Bannerghatta Rd, Bengaluru, KA 560076",INHERIT_PARENT,ACTIVE
+ACC-012,Apollo Hyderabad Jubilee Hills,ACC-001,Hospital_Facility,Platinum,IN,IN-CDSCO-88418,ACTIVE,2028-06-30,"Film Nagar, Jubilee Hills, Hyderabad, TS 500033",INHERIT_PARENT,ACTIVE
+ACC-013,Apollo Chennai Proton Centre,ACC-001,Hospital_Facility,Platinum,IN,IN-CDSCO-88422,ACTIVE,2027-11-30,"4/661 Dr Vikram Sarabhai Instronics, Chennai",INHERIT_PARENT,ACTIVE
+ACC-014,Charite Campus Virchow-Klinikum,ACC-003,Hospital_Facility,Platinum,EU,EU-GDP-DE44112,ACTIVE,2027-12-31,"Augustenburger Platz 1, 13353 Berlin, Germany",INHERIT_PARENT,ACTIVE
+ACC-015,Charite Campus Benjamin Franklin,ACC-003,Hospital_Facility,Platinum,EU,EU-GDP-DE44115,ACTIVE,2027-12-31,"Hindenburgdamm 30, 12203 Berlin, Germany",INHERIT_PARENT,ACTIVE
+ACC-016,PNW Oncology Tacoma Clinic,ACC-004,Hospital_Facility,Gold,US,US-DEA-PN77349,ACTIVE,2027-06-30,"1901 S Cedar St, Tacoma, WA 98405",INHERIT_PARENT,ACTIVE
+ACC-017,Fortis Mumbai Mulund,ACC-005,Hospital_Facility,Gold,IN,IN-CDSCO-77225,ACTIVE,2027-08-31,"Mulund Goregaon Link Rd, Mumbai, MH 400078",INHERIT_PARENT,ACTIVE
+ACC-018,Fortis Bengaluru Cunningham,ACC-005,Hospital_Facility,Gold,IN,IN-CDSCO-77229,ACTIVE,2027-08-31,"14 Cunningham Rd, Bengaluru, KA 560052",INHERIT_PARENT,ACTIVE
+ACC-019,Rhein-Main Munich Depot,ACC-006,Distributor_Hub,Gold,EU,EU-GDP-DE55918,ACTIVE,2027-05-20,"Landsberger Str 302, 80687 Munich, Germany",INHERIT_PARENT,ACTIVE
+ACC-020,Beacon Hill Immunology,,Clinic,Standard,US,US-DEA-BH10288,ACTIVE,2027-02-28,"55 Fruit St, Boston, MA 02114",STD-US-2025,ACTIVE
+ACC-021,Alpine Biotherapeutics Zurich,,Research_Lab,Gold,EU,EU-GDP-CH90122,ACTIVE,2027-09-30,"Raemistrasse 100, 8091 Zurich, Switzerland",MSA-ALPINE-2025,ACTIVE
+ACC-022,Apex BioLabs Pune,,Research_Lab,Standard,IN,IN-CDSCO-55012,EXPIRED,2026-10-31,"Hinjewadi Phase 2, Pune, MH 411057",STD-IN-2025,ACTIVE
+ACC-023,Harborview Clinical Supply,,Distributor,Standard,US,US-DEA-HV44019,ACTIVE,2027-01-31,"325 9th Ave, Seattle, WA 98104",STD-US-2025,CREDIT_HOLD
+ACC-024,Nordic ColdMed Stockholm,,Distributor,Gold,EU,EU-GDP-SE71200,ACTIVE,2028-01-15,"Solnavagen 1, 171 77 Solna, Sweden",MSA-NORDIC-2025,ACTIVE
+ACC-025,Kaveri Heart & Vascular,,Clinic,Standard,IN,IN-CDSCO-41908,ACTIVE,2027-05-31,"199 Luz Church Rd, Chennai, TN 600004",STD-IN-2025,ACTIVE
+ACC-026,Lone Star Infusion Center,,Clinic,Gold,US,US-DEA-LS61004,ACTIVE,2027-11-15,"6565 Fannin St, Houston, TX 77030",STD-US-2025,ACTIVE
+ACC-027,Lyon Pasteur Diagnostics,,Research_Lab,Standard,EU,EU-GDP-FR33210,ACTIVE,2027-06-30,"21 Ave Tony Garnier, 69007 Lyon, France",STD-EU-2025,ACTIVE
+ACC-028,Deccan Secunderabad Clinic,ACC-008,Hospital_Facility,Standard,IN,IN-CDSCO-66119,ACTIVE,2027-07-01,"SP Road, Secunderabad, TS 500003",INHERIT_PARENT,ACTIVE
+ACC-029,Bay Area Gene Health,,Clinic,Platinum,US,US-DEA-BA88901,ACTIVE,2028-03-31,"505 Parnassus Ave, San Francisco, CA 94143",MSA-BAYGENE-2025,ACTIVE
+ACC-030,Amsterdam Academic Pharmacy,,Hospital_Facility,Gold,EU,EU-GDP-NL22890,ACTIVE,2027-10-15,"Meibergdreef 9, 1105 AZ Amsterdam, Netherlands",STD-EU-2025,ACTIVE
+ACC-031,Manipal Clinical Research,,Research_Lab,Gold,IN,IN-CDSCO-90455,ACTIVE,2027-12-31,"98 HAL Old Airport Rd, Bengaluru, KA 560017",STD-IN-2025,ACTIVE
+ACC-032,Tri-State Surgical Partners,,Clinic,Standard,US,US-DEA-TS50912,SUSPENDED,2026-09-01,"1111 Amsterdam Ave, New York, NY 10025",STD-US-2025,SUSPENDED
+ACC-033,Vanguard Diagnostics Dublin,,Research_Lab,Standard,EU,EU-GDP-IE60811,ACTIVE,2027-08-15,"James St, Dublin 8, Ireland",STD-EU-2025,ACTIVE
+ACC-034,Sahyadri Specialty Pune,,Hospital_Facility,Gold,IN,IN-CDSCO-51120,ACTIVE,2027-11-30,"Plot 30C Erandwane, Pune, MH 411004",STD-IN-2025,ACTIVE
+ACC-035,Great Lakes Regional Medical,,Hospital_Facility,Standard,US,US-DEA-GL72100,ACTIVE,2027-07-31,"1500 E Medical Center Dr, Ann Arbor, MI 48109",STD-US-2025,ACTIVE

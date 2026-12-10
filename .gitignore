@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+traces/*.json
+traces/*.ttl
+!traces/.gitkeep
+.pytest_cache/

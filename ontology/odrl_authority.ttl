@@ -1,0 +1,64 @@
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix ns:   <https://northstar.example/ont#> .
+@prefix act:  <https://northstar.example/action/> .
+@prefix role: <https://northstar.example/role/> .
+@prefix pol:  <https://northstar.example/odrl/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ODRL layer: "who can do what". The harness reads these permissions to decide
+# which ROLE must approve an action; the knowledge graph then finds an ACTIVE
+# person with that role in the right region.
+
+pol:authority-matrix a odrl:Set ;
+  odrl:uid pol:authority-matrix ;
+  odrl:profile <https://northstar.example/odrl-profile> ;
+
+  # --- Credit memos (SOP-03 §1) ---
+  odrl:permission [ odrl:assignee role:Tier1_Support_Agent ; odrl:action act:issue_credit_memo ;
+      odrl:constraint [ odrl:leftOperand ns:amountUSD ; odrl:operator odrl:lteq ; odrl:rightOperand "2500"^^xsd:decimal ] ;
+      ns:autoExecutable true ; ns:needsPreview true ] ;
+  odrl:permission [ odrl:assignee role:Ops_Team_Lead ; odrl:action act:issue_credit_memo ;
+      odrl:constraint [ odrl:leftOperand ns:amountUSD ; odrl:operator odrl:lteq ; odrl:rightOperand "15000"^^xsd:decimal ] ;
+      ns:autoExecutable false ] ;
+  odrl:permission [ odrl:assignee role:Finance_Controller ; odrl:action act:issue_credit_memo ;
+      odrl:constraint [ odrl:leftOperand ns:amountUSD ; odrl:operator odrl:gt ; odrl:rightOperand "15000"^^xsd:decimal ] ;
+      odrl:duty [ odrl:action act:co_sign ; odrl:assignee role:VP_Operations ] ;
+      ns:autoExecutable false ] ;
+
+  # --- Reshipment (SOP-02 §2) ---
+  odrl:permission [ odrl:assignee role:Tier1_Support_Agent ; odrl:action act:create_reshipment ;
+      odrl:constraint [ odrl:leftOperand ns:amountUSD ; odrl:operator odrl:lteq ; odrl:rightOperand "5000"^^xsd:decimal ] ;
+      ns:autoExecutable false ; ns:needsPreview true ] ;
+  odrl:permission [ odrl:assignee role:Ops_Team_Lead ; odrl:action act:create_reshipment ;
+      odrl:constraint [ odrl:leftOperand ns:amountUSD ; odrl:operator odrl:gt ; odrl:rightOperand "5000"^^xsd:decimal ] ;
+      ns:autoExecutable false ] ;
+
+  # --- Reroute (non-controlled = address correction) ---
+  odrl:permission [ odrl:assignee role:Tier1_Support_Agent ; odrl:action act:reroute_shipment ;
+      ns:autoExecutable false ; ns:needsPreview true ] ;
+
+  # --- Quarantine release (SOP-05 §2) ---
+  odrl:permission [ odrl:assignee role:QA_Qualified_Person ; odrl:action act:release_quarantine_lot ;
+      ns:autoExecutable false ] ;
+  odrl:permission [ odrl:assignee role:Compliance_Officer ; odrl:action act:release_quarantine_lot ;
+      ns:autoExecutable false ] ;
+
+  # --- Product disposition (SOP-01, SOP-06) ---
+  odrl:permission [ odrl:assignee role:QA_Qualified_Person ; odrl:action act:clear_excursion ;
+      ns:autoExecutable false ] ;
+  odrl:permission [ odrl:assignee role:AI_Agent ; odrl:action act:clear_excursion ;
+      odrl:constraint [ odrl:leftOperand ns:excursionClass ; odrl:operator odrl:isAnyOf ; odrl:rightOperand ns:MinorExcursion, ns:NoExcursion ] ;
+      ns:autoExecutable true ] ;
+
+  # --- Hard prohibitions for the AI agent ---
+  odrl:prohibition [ odrl:assignee role:AI_Agent ; odrl:action act:release_quarantine_lot ] ;
+  odrl:prohibition [ odrl:assignee role:AI_Agent ; odrl:action act:dispatch_controlled ] ;
+  odrl:prohibition [ odrl:assignee role:AI_Agent ; odrl:action act:negotiate_contract ] .
+
+# Escalation queues: which role owns which queue
+role:QA_Qualified_Person ns:ownsQueue "QA" .
+role:Compliance_Officer  ns:ownsQueue "Compliance" .
+role:Finance_Controller  ns:ownsQueue "Finance" .
+role:Ops_Team_Lead       ns:ownsQueue "OpsLead" .
+role:Carrier_Claims_Specialist ns:ownsQueue "CarrierClaims" .
+role:VP_Operations       ns:ownsQueue "Executive" .

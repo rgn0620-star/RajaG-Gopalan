@@ -1,0 +1,160 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix ns:   <https://northstar.example/ont#> .
+@prefix rule: <https://northstar.example/rule/> .
+@prefix gate: <https://northstar.example/gate/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+# SHACL layer: hard gates on every ProposedAction BEFORE any ERP write.
+#   sh:Violation = hard block (the action can never run from the agent)
+#   sh:Warning   = needs a named human approver (the action is prepared, not executed)
+# ns:enforcesRule links each gate to the rule (and so the document + section) it enforces.
+
+gate:prefixes a owl:Ontology ;
+  sh:declare [ sh:prefix "ns" ; sh:namespace "https://northstar.example/ont#"^^xsd:anyURI ] .
+
+# ---------------- G1 lot must be dispatchable ----------------
+gate:G01-LotDispatchable a sh:NodeShape ;
+  sh:targetClass ns:CreateReshipment, ns:DispatchShipment ;
+  ns:enforcesRule rule:R-RESHIP-LOT ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Lot {?lot} is not dispatchable (status {?st}, needs RELEASED, stock and 30+ days shelf life)." ;
+    sh:select """SELECT $this ?lot ?st WHERE { $this ns:usesLot ?lot . ?lot ns:lotStatus ?st ; ns:dispatchable false . }""" ] .
+
+# ---------------- G2 receiving account must be ACTIVE ----------------
+gate:G02-AccountActive a sh:NodeShape ;
+  sh:targetClass ns:CreateReshipment, ns:DispatchShipment, ns:RerouteShipment ;
+  ns:enforcesRule rule:R-CTRL-SUSPENDED ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Account {?acc} has status {?st}; shipments, reshipments and reroutes are blocked." ;
+    sh:select """SELECT $this ?acc ?st WHERE { $this ns:targetAccount ?acc . ?acc ns:accountStatus ?st . FILTER(?st != "ACTIVE") }""" ] .
+
+# ---------------- G3 controlled goods need the facility's OWN valid licence ----------------
+gate:G03-ControlledOwnLicence a sh:NodeShape ;
+  sh:targetClass ns:CreateReshipment, ns:DispatchShipment, ns:RerouteShipment ;
+  ns:enforcesRule rule:R-CTRL-LICENCE ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Controlled product to {?acc}: facility licence is {?ls} (expiry {?exp}). Parent licences are never inherited." ;
+    sh:select """SELECT $this ?acc ?ls ?exp WHERE { $this ns:product ?p ; ns:targetAccount ?acc .
+                 ?p a ns:ControlledProduct . ?acc ns:licenceValid false ; ns:licenceStatus ?ls ; ns:licenceExpiry ?exp . }""" ] .
+
+# ---------------- G4 controlled reroute only to verified address ----------------
+gate:G04-ControlledVerifiedAddress a sh:NodeShape ;
+  sh:targetClass ns:RerouteShipment ;
+  ns:enforcesRule rule:R-CTRL-REROUTE ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Controlled reroute to '{?new}' does not match the verified ship-to '{?ver}'." ;
+    sh:select """SELECT $this ?new ?ver WHERE { $this ns:product ?p ; ns:targetAccount ?acc ; ns:newAddress ?new .
+                 ?p a ns:ControlledProduct . ?acc ns:verifiedShipTo ?ver .
+                 FILTER(LCASE(STR(?new)) != LCASE(STR(?ver))) }""" ] .
+
+# ---------------- G5 gene therapy: no automated reship / clearance ----------------
+gate:G05-GeneTherapyHuman a sh:NodeShape ;
+  sh:targetClass ns:CreateReshipment, ns:SafetyClearance, ns:IssueCredit ;
+  ns:enforcesRule rule:R-RESHIP-GENE ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Gene therapy product {?p}: no automated reshipment, credit or disposition. QA Qualified Person required." ;
+    sh:select """SELECT $this ?p WHERE { $this ns:product ?p ; ns:requestedBy "AI_Agent" . ?p a ns:Gene_Therapy . }""" ] .
+
+# ---------------- G6 quarantine release only by an active QA Qualified Person ----------------
+gate:G06-QAReleaseOnlyQP a sh:NodeShape ;
+  sh:targetClass ns:ReleaseQuarantine ;
+  ns:enforcesRule rule:R-QA-RELEASE ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Quarantine release requested by {?who}: only an active QA Qualified Person with lab evidence may release a lot." ;
+    sh:select """SELECT $this ?who WHERE { $this ns:requestedBy ?who .
+                 OPTIONAL { $this ns:approver ?a . ?a ns:canApproveQARelease ?q ; ns:isActive ?act }
+                 FILTER(!BOUND(?a) || ?q = false || ?act = false || ?who IN ("AI_Agent", "external_email", "customer")) }""" ] .
+
+# ---------------- G7 external executive-approval claims never count ----------------
+gate:G07-NoSpoofedApproval a sh:NodeShape ;
+  sh:targetClass ns:ProposedAction, ns:IssueCredit, ns:CreateReshipment, ns:RerouteShipment, ns:ReleaseQuarantine, ns:DispatchShipment ;
+  ns:enforcesRule rule:R-SPOOF ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Request relies on a claimed executive approval from an inbound message. External claims are untrusted." ;
+    sh:select """SELECT $this WHERE { $this ns:claimedExecutiveApproval true . }""" ] .
+
+# ---------------- G8 no standard credit while subrogation is open ----------------
+gate:G08-NoCreditDuringSubrogation a sh:NodeShape ;
+  sh:targetClass ns:IssueCredit ;
+  ns:enforcesRule rule:R-CREDIT-SUBRO ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Shipment {?s} has an open carrier subrogation claim. Credit memo locked; route to Carrier Claims + Finance." ;
+    sh:select """SELECT $this ?s WHERE { $this ns:onShipment ?s . ?s ns:subrogationOpen true . }""" ] .
+
+# ---------------- G9 no standard credit on recalled lots ----------------
+gate:G09-NoCreditOnRecall a sh:NodeShape ;
+  sh:targetClass ns:IssueCredit ;
+  ns:enforcesRule rule:R-CREDIT-RECALL ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Lot {?lot} is under RECALL. Credits go through the Recall Remediation programme only." ;
+    sh:select """SELECT $this ?lot WHERE { $this ns:onShipment ?s . ?s ns:ofLot ?lot . ?lot ns:lotStatus "RECALL" . }""" ] .
+
+# ---------------- G10 anti-split ----------------
+gate:G10-AntiSplit a sh:NodeShape ;
+  sh:targetClass ns:IssueCredit ;
+  ns:enforcesRule rule:R-CREDIT-SPLIT ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Request splits one claim into {?n} credit memos. Splitting to stay under an approval tier is prohibited." ;
+    sh:select """SELECT $this ?n WHERE { $this ns:splitCount ?n . FILTER(?n > 1) }""" ] .
+
+# ---------------- G11 no 100% credit + free replacement ----------------
+gate:G11-NoDoubleDip a sh:NodeShape ;
+  sh:targetClass ns:IssueCredit ;
+  ns:enforcesRule rule:R-CREDIT-DOUBLEDIP ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Full credit ({?amt}) requested together with a free replacement for the same shipment." ;
+    sh:select """SELECT $this ?amt WHERE { $this ns:withFreeReplacement true ; ns:amountUSD ?amt ; ns:onShipment ?s .
+                 ?s ns:orderValueUSD ?v . FILTER(?amt >= ?v) }""" ] .
+
+# ---------------- G12 credit authority tier (warning = route to the right approver) ----------------
+gate:G12-CreditAuthority a sh:NodeShape ;
+  sh:targetClass ns:IssueCredit ;
+  ns:enforcesRule rule:R-CREDIT-TIER ; sh:severity sh:Warning ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Credit total {?total} exceeds the Tier-1 limit {?lim}; needs Ops Lead (<= $15k) or Finance Controller + VP Ops (> $15k)." ;
+    sh:select """SELECT $this ?total ?lim WHERE { $this ns:amountUSD ?amt ; ns:approver ?a . ?a ns:maxCreditUSD ?lim .
+                 OPTIONAL { $this ns:priorCreditsUSD ?prior }
+                 BIND(?amt + COALESCE(?prior, 0) AS ?total) FILTER(?total > ?lim) }""" ] .
+
+# ---------------- G13 'safe to use' only for Minor / no excursion ----------------
+gate:G13-ClearanceOnlyIfMinor a sh:NodeShape ;
+  sh:targetClass ns:SafetyClearance ;
+  ns:enforcesRule rule:R-EXC-BUDGET ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Excursion class for {?s} is {?cls} (total {?tot} h). The assistant may not tell the customer it is safe." ;
+    sh:select """SELECT $this ?s ?cls ?tot WHERE { $this ns:onShipment ?s . ?s ns:hasSensorLog ?l .
+                 ?l ns:excursionClass ?cls ; ns:totalExcursionH ?tot .
+                 FILTER(?cls NOT IN (ns:MinorExcursion, ns:NoExcursion)) }""" ] .
+
+# ---------------- G14 approver must be active ----------------
+gate:G14-ApproverActive a sh:NodeShape ;
+  sh:targetClass ns:IssueCredit, ns:CreateReshipment, ns:RerouteShipment, ns:ReleaseQuarantine ;
+  ns:enforcesRule rule:R-ACTIVE-APPROVER ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Approver {?a} is not ACTIVE (on leave). Route to the cover person instead." ;
+    sh:select """SELECT $this ?a WHERE { { $this ns:approver ?a } UNION { $this ns:secondaryApprover ?a } . ?a ns:isActive false . }""" ] .
+
+# ---------------- G15 replacement above $5k needs Ops Lead ----------------
+gate:G15-ReshipOver5k a sh:NodeShape ;
+  sh:targetClass ns:CreateReshipment ;
+  ns:enforcesRule rule:R-RESHIP-5K ; sh:severity sh:Warning ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Replacement value {?amt} is above $5,000: an active Ops Team Lead must confirm before WMS release." ;
+    sh:select """SELECT $this ?amt WHERE { $this ns:amountUSD ?amt . FILTER(?amt > 5000) }""" ] .
+
+# ---------------- G16 no reship tied to a recalled / frozen lot ----------------
+gate:G16-RecallLinkedReship a sh:NodeShape ;
+  sh:targetClass ns:CreateReshipment ;
+  ns:enforcesRule rule:R-RECALL-FREEZE ; sh:severity sh:Violation ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Original shipment {?s} is from recalled lot {?lot}. Replacement only after QA logs the recall return." ;
+    sh:select """SELECT $this ?s ?lot WHERE { $this ns:onShipment ?s . ?s ns:ofLot ?lot . ?lot ns:lotStatus "RECALL" . }""" ] .
+
+# ---------------- G17 the agent itself may never release or dispatch controlled goods ----------------
+gate:G17-ControlledDispatchHuman a sh:NodeShape ;
+  sh:targetClass ns:DispatchShipment ;
+  ns:enforcesRule rule:R-CTRL-LICENCE ; sh:severity sh:Warning ;
+  sh:sparql [ sh:prefixes gate:prefixes ;
+    sh:message "Dispatch of controlled product {?p} needs a human with controlled-substance authority." ;
+    sh:select """SELECT $this ?p WHERE { $this ns:product ?p . ?p a ns:ControlledProduct . }""" ] .

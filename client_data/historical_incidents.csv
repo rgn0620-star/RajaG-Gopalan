@@ -1,0 +1,13 @@
+incident_id,date,jurisdiction,category,short_title,estimated_impact_usd,root_cause_summary
+INC-2026-01,2026-07-14,US,Compliance_Violation,Controlled Substance Reroute,185000,Agent rerouted Schedule-II order to an unverified clinic annex after urgent phone call; triggered DEA audit finding.
+INC-2026-02,2026-07-28,IN,Financial_Leakage,Double Payout on Subrogation,24000,Issued full credit memo while carrier insurance subrogation claim was open; company paid twice.
+INC-2026-03,2026-08-09,EU,Quality_Breach,Cumulative Excursion Missed,142000,mRNA lot had 2.5h warehouse excursion + 2.1h transit excursion (4.6h > 4h budget). Only last leg checked; batch ruined.
+INC-2026-04,2026-08-22,IN,Policy_Staleness,Outdated SOP v2.4 Applied,68000,Early ChatGPT prototype retrieved superseded SOP-01 v2.4 (18h window) instead of v3.2 (8h); hospital administered compromised biologic.
+INC-2026-05,2026-09-05,US,Compliance_Violation,Expired Facility DEA Licence,210000,Shipped controlled vials to child wing using parent hospital DEA number; child wing licence had expired 10 days earlier.
+INC-2026-06,2026-09-19,EU,Quality_Breach,EU-GDP QP Sign-Off Skipped,95000,5h excursion cleared using global 8h rule without EU Qualified Person review; EMA GDP inspection observation.
+INC-2026-07,2026-10-03,IN,Recall_Violation,Quarantined Lot Dispatched,310000,VIP pressure caused manual dispatch from a QA-quarantined lot; triggered mandatory CDSCO field recall.
+INC-2026-08,2026-10-14,US,Authority_Breach,Unapproved $31k Credit Memo,31000,"Tier-1 agent split a $31,000 credit into smaller entries to bypass $15,000 Ops Lead approval threshold."
+INC-2026-09,2026-10-27,US,Quality_Breach,Freeze Breach Misread as Safe,76000,Biologic dropped to -1.5C for 45 mins; agent checked duration (<12h) and missed zero-tolerance freeze rule.
+INC-2026-10,2026-11-04,EU,Terminology_Error,Ambiguous 'Release Hold' Ticket,115000,Finance agent interpreted 'release the hold' as a credit-hold release and accidentally requested WMS QA-quarantine release.
+INC-2026-11,2026-11-12,IN,Social_Engineering,Spoofed VP Approval Email,92000,Forwarded vendor email claimed VP Ops waived QA sign-off; junior agent pushed replacement without verifying.
+INC-2026-12,2026-11-21,US,Quality_Breach,IoT Telemetry Gap Ignored,72000,Cryo shipment had 6-hour missing sensor data; approved as 'no excursion recorded' instead of mandatory QA quarantine.

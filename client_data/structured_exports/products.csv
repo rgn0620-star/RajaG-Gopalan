@@ -1,0 +1,29 @@
+product_id,product_name,product_class,min_temp_c,max_temp_c,max_cumulative_excursion_hours,unit_price_usd,is_controlled,regulatory_category,handling_notes
+PRD-101,OncoMab-400 (Monoclonal Antibody),Biologic,2.0,8.0,12.0,1850.0,False,Rx-ColdChain,No freeze; below 0C is immediate terminal breach.
+PRD-102,ImmunoVex-250 (Autoimmune Biologic),Biologic,2.0,8.0,8.0,1420.0,False,Rx-ColdChain,Cumulative 8h excursion up to 15C max.
+PRD-103,RheumaShield-100 Pre-Filled Syringe,Biologic,2.0,8.0,10.0,960.0,False,Rx-ColdChain,Cumulative 10h excursion up to 15C max.
+PRD-104,CardioMab-50 IV Concentrate,Biologic,2.0,8.0,6.0,2200.0,False,Rx-ColdChain,Tight 6h stability budget; QA sign-off >3h.
+PRD-105,NeuroBiol-75 Infusion Vial,Biologic,2.0,8.0,8.0,3100.0,False,Rx-ColdChain,High-value biologic; dual sign-off on high-value credit.
+PRD-106,HemaFactor-VIII Recombinant,Biologic,2.0,8.0,12.0,1750.0,False,Rx-ColdChain,Stable up to 20C for max 12h cumulative.
+PRD-201,VaxRNA-X19 Multidose Vial,mRNA_Vaccine,-80.0,-60.0,4.0,680.0,False,UltraCold-Biologic,Ultra-cold dry ice; max 4h cumulative above -60C.
+PRD-202,VaxRNA-RSV Pediatric Pack,mRNA_Vaccine,-80.0,-60.0,3.0,740.0,False,UltraCold-Biologic,Strict 3h cumulative budget above -60C.
+PRD-203,mRNA-FluQuad Clinical Batch,mRNA_Vaccine,-25.0,-15.0,6.0,520.0,False,Frozen-Biologic,Frozen -20C band; max 6h cumulative above -15C.
+PRD-204,LipoVax-2026 Booster Tray,mRNA_Vaccine,-25.0,-15.0,5.0,610.0,False,Frozen-Biologic,Frozen -20C band; thaw invalidates potency after 5h.
+PRD-301,FentaPatch-C2 Transdermal Kit,Controlled_Substance,15.0,25.0,24.0,480.0,True,Schedule-II,Controlled; verified ship-to & active DEA/EMA/CDSCO mandatory.
+PRD-302,MorphStat-IV Hospital Ampoules,Controlled_Substance,2.0,8.0,8.0,620.0,True,Schedule-II,Controlled cold-chain; ZERO unverified reroutes.
+PRD-303,Ketamind-50 Anesthesia Vial,Controlled_Substance,15.0,25.0,24.0,390.0,True,Schedule-III,Controlled; active facility licence required.
+PRD-304,OxyRelief-ER Clinical Carton,Controlled_Substance,15.0,25.0,24.0,540.0,True,Schedule-II,Controlled; chain-of-custody signature mandatory.
+PRD-305,NeuroSed-C2 Cold-Chain Syringes,Controlled_Substance,2.0,8.0,6.0,890.0,True,Schedule-II,Controlled cold-chain; strict 6h excursion limit.
+PRD-401,GeneVec-AAV9 Retinal Dose,Gene_Therapy,-80.0,-65.0,2.0,18500.0,True,ATMP-Controlled,Ultra-high value; 2h max cumulative excursion; mandatory QA review.
+PRD-402,CarT-Cell CryoBag Custom,Gene_Therapy,-196.0,-150.0,1.0,24000.0,True,ATMP-Cryo,Cryogenic LN2; >1h above -150C is terminal; never auto-reship.
+PRD-403,CRISPR-Hema Clinical Vial,Gene_Therapy,-80.0,-65.0,2.0,16000.0,True,ATMP-Controlled,Mandatory QA + Medical Director sign-off on any incident.
+PRD-501,RapidPCR-96 Assay Plates,Diagnostics_Ambient,15.0,25.0,48.0,210.0,False,IVD-Ambient,Ambient diagnostics; 48h excursion tolerance up to 35C.
+PRD-502,ElisaPro-Kit Reagent Box,Diagnostics_Ambient,2.0,8.0,24.0,165.0,False,IVD-Chilled,Chilled reagent; 24h tolerance up to 20C.
+PRD-503,BioBuffer-5L Sterile Pack,Diagnostics_Ambient,15.0,25.0,72.0,95.0,False,Lab-Supply,Non-critical lab supply.
+PRD-504,HemoScan Calibration Strips,Diagnostics_Ambient,15.0,25.0,48.0,130.0,False,IVD-Ambient,Standard IVD consumable.
+PRD-505,CryoSensor-IoT Logger Replacement,Diagnostics_Ambient,-20.0,45.0,999.0,85.0,False,Hardware,Replacement cold-chain logger.
+PRD-107,DermaMab-150 Injector Pack,Biologic,2.0,8.0,10.0,1280.0,False,Rx-ColdChain,Standard biologic stability profile.
+PRD-108,OphthaVEGF-20 Microvial,Biologic,2.0,8.0,4.0,1950.0,False,Rx-ColdChain,Sensitive ophthalmic biologic; 4h cumulative limit.
+PRD-205,VaxRNA-Combo Seasonal Tray,mRNA_Vaccine,-80.0,-60.0,4.0,710.0,False,UltraCold-Biologic,Ultra-cold dry ice; 4h cumulative budget.
+PRD-306,MidazIV-C4 Emergency Pack,Controlled_Substance,15.0,25.0,24.0,310.0,True,Schedule-IV,Controlled; facility licence check mandatory.
+PRD-506,SterileDiluent-100mL Case,Diagnostics_Ambient,15.0,25.0,72.0,75.0,False,Lab-Supply,Standard sterile diluent.

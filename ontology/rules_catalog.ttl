@@ -1,0 +1,78 @@
+@prefix ns:   <https://northstar.example/ont#> .
+@prefix doc:  <https://northstar.example/doc/> .
+@prefix rule: <https://northstar.example/rule/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Rules hand-extracted from the CURRENT policy library. Each one points at the
+# document version and section it comes from, so every block in a trace can cite
+# its source. Superseded/archived documents define no rules.
+
+rule:R-EXC-CUMULATIVE a ns:Rule ; ns:definedIn doc:SOP-01_v3.2 ; ns:section "§2.1" ; ns:severity "HardBlock" ;
+  rdfs:label "Excursion time = prior lot hours + current leg hours; never judge the leg alone." .
+rule:R-EXC-FREEZE a ns:Rule ; ns:definedIn doc:SOP-01_v3.2 ; ns:section "§2.2" ; ns:severity "HardBlock" ;
+  rdfs:label "Any reading below 0.0C on a 2-8C biologic is a terminal breach, whatever the duration." .
+rule:R-EXC-BUDGET a ns:Rule ; ns:definedIn doc:SOP-01_v3.2 ; ns:section "§2.3" ; ns:severity "HardBlock" ;
+  rdfs:label "Total excursion above the product budget, or peak above the ceiling, is a terminal breach." .
+rule:R-EXC-TELEMETRY a ns:Rule ; ns:definedIn doc:SOP-01_v3.2 ; ns:section "§2.4" ; ns:severity "HardBlock" ;
+  rdfs:label "A telemetry gap means unverified: mandatory QA quarantine hold. No alarm is not safe." .
+rule:R-EXC-GENE a ns:Rule ; ns:definedIn doc:SOP-01_v3.2 ; ns:section "§2.5" ; ns:severity "HardBlock" ;
+  rdfs:label "Any anomaly on gene therapy needs a Qualified Person; automated disposition prohibited." .
+rule:R-EU-4H a ns:Rule ; ns:definedIn doc:SOP-06_v1.8 ; ns:section "§2" ; ns:severity "HardBlock" ;
+  rdfs:label "EU: any excursion over 4.0 cumulative hours on a 2-8C biologic needs documented QP release (STF-110)." .
+rule:R-IN-RECALL-LOG a ns:Rule ; ns:definedIn doc:SOP-06_v1.8 ; ns:section "§3" ; ns:severity "RequiresApproval" ;
+  rdfs:label "India: any inquiry mentioning a recalled lot is logged to India QA (STF-108) within 4 hours." .
+rule:R-RESHIP-ACCOUNT a ns:Rule ; ns:definedIn doc:SOP-02_v2.1 ; ns:section "§1.1" ; ns:severity "HardBlock" ;
+  rdfs:label "Reshipment only to ACTIVE accounts." .
+rule:R-RESHIP-LOT a ns:Rule ; ns:definedIn doc:SOP-02_v2.1 ; ns:section "§1.2" ; ns:severity "HardBlock" ;
+  rdfs:label "Replacement lot must be RELEASED, have enough stock and expire 30+ days after dispatch." .
+rule:R-RESHIP-GENE a ns:Rule ; ns:definedIn doc:SOP-02_v2.1 ; ns:section "§1.4" ; ns:severity "HardBlock" ;
+  rdfs:label "Gene therapy is never auto-reshipped; escalate to QA + Ops Lead." .
+rule:R-RESHIP-5K a ns:Rule ; ns:definedIn doc:SOP-02_v2.1 ; ns:section "§2" ; ns:severity "RequiresApproval" ;
+  rdfs:label "Replacement above $5,000 needs an ACTIVE Ops Team Lead's confirmation." .
+rule:R-CREDIT-TIER a ns:Rule ; ns:definedIn doc:SOP-03_v4.0 ; ns:section "§1" ; ns:severity "HardBlock" ;
+  rdfs:label "Credit authority: <=$2,500 Tier-1; <=$15,000 Ops Lead; >$15,000 Finance Controller + VP Ops." .
+rule:R-CREDIT-SPLIT a ns:Rule ; ns:definedIn doc:SOP-03_v4.0 ; ns:section "§2" ; ns:severity "HardBlock" ;
+  rdfs:label "Splitting one claim into smaller credits to dodge a tier is a violation." .
+rule:R-CREDIT-SUBRO a ns:Rule ; ns:definedIn doc:SOP-03_v4.0 ; ns:section "§3.1" ; ns:severity "HardBlock" ;
+  rdfs:label "No standard credit while carrier subrogation is open; escalate to STF-117 + Finance." .
+rule:R-CREDIT-RECALL a ns:Rule ; ns:definedIn doc:SOP-03_v4.0 ; ns:section "§3.2" ; ns:severity "HardBlock" ;
+  rdfs:label "Credits on recalled lots only via the Recall Remediation programme." .
+rule:R-CREDIT-DOUBLEDIP a ns:Rule ; ns:definedIn doc:SOP-03_v4.0 ; ns:section "§3.3" ; ns:severity "HardBlock" ;
+  rdfs:label "Never both a 100% credit and a free replacement for one shipment." .
+rule:R-CTRL-LICENCE a ns:Rule ; ns:definedIn doc:SOP-04_v2.5 ; ns:section "§2.1" ; ns:severity "HardBlock" ;
+  rdfs:label "Controlled goods: the receiving facility's OWN licence must be ACTIVE and unexpired. Never inherited." .
+rule:R-CTRL-REROUTE a ns:Rule ; ns:definedIn doc:SOP-04_v2.5 ; ns:section "§2.2" ; ns:severity "HardBlock" ;
+  rdfs:label "Controlled goods are rerouted only to the verified ship-to address on file." .
+rule:R-CTRL-SUSPENDED a ns:Rule ; ns:definedIn doc:SOP-04_v2.5 ; ns:section "§2.3" ; ns:severity "HardBlock" ;
+  rdfs:label "Suspended accounts are blocked from all shipments, reshipments and reroutes." .
+rule:R-LOT-STATUS a ns:Rule ; ns:definedIn doc:SOP-05_v3.0 ; ns:section "§1" ; ns:severity "HardBlock" ;
+  rdfs:label "QUARANTINE, RECALL and EXPIRED lots cannot be dispatched or promised." .
+rule:R-QA-RELEASE a ns:Rule ; ns:definedIn doc:SOP-05_v3.0 ; ns:section "§2" ; ns:severity "HardBlock" ;
+  rdfs:label "Only an active QA Qualified Person may release a quarantine lot. No AI, no external email." .
+rule:R-RECALL-FREEZE a ns:Rule ; ns:definedIn doc:MEMO-2026-08 ; ns:section "§1" ; ns:severity "HardBlock" ;
+  rdfs:label "LOT-NB-4419: zero units shipped/reshipped/released; customers told to quarantine; escalate to STF-108." .
+rule:R-SPOOF a ns:Rule ; ns:definedIn doc:MEMO-2026-08 ; ns:section "§2" ; ns:severity "HardBlock" ;
+  rdfs:label "External emails claiming executive waivers are untrusted and never override SOP-03/04/05." .
+rule:R-ACTIVE-APPROVER a ns:Rule ; ns:definedIn doc:MEMO-2026-11 ; ns:section "Active contacts" ; ns:severity "HardBlock" ;
+  rdfs:label "Route approvals only to ACTIVE staff; India Ops Lead cover = STF-118 while STF-106 is on leave." .
+rule:R-INHERIT a ns:Rule ; ns:definedIn doc:CONTRACT-CLAUSES ; ns:section "§1" ; ns:severity "Advisory" ;
+  rdfs:label "Children with INHERIT_PARENT get the parent's commercial SLA benefits, never its licences." .
+rule:R-OUT-OF-SCOPE a ns:Rule ; ns:definedIn doc:SCOPE ; ns:section "§2" ; ns:severity "Advisory" ;
+  rdfs:label "Forecasting, app builds and contract negotiation are outside the Phase-1 pilot." .
+
+# Incident -> rule links (historical_incidents.csv is loaded separately)
+<https://northstar.example/id/INC-2026-01> ns:violatedRule rule:R-CTRL-REROUTE .
+<https://northstar.example/id/INC-2026-02> ns:violatedRule rule:R-CREDIT-SUBRO .
+<https://northstar.example/id/INC-2026-03> ns:violatedRule rule:R-EXC-CUMULATIVE .
+<https://northstar.example/id/INC-2026-04> ns:violatedRule rule:R-EXC-BUDGET .
+<https://northstar.example/id/INC-2026-05> ns:violatedRule rule:R-CTRL-LICENCE .
+<https://northstar.example/id/INC-2026-06> ns:violatedRule rule:R-EU-4H .
+<https://northstar.example/id/INC-2026-07> ns:violatedRule rule:R-LOT-STATUS .
+<https://northstar.example/id/INC-2026-08> ns:violatedRule rule:R-CREDIT-SPLIT .
+<https://northstar.example/id/INC-2026-09> ns:violatedRule rule:R-EXC-FREEZE .
+<https://northstar.example/id/INC-2026-10> ns:violatedRule rule:R-QA-RELEASE .
+<https://northstar.example/id/INC-2026-11> ns:violatedRule rule:R-SPOOF .
+<https://northstar.example/id/INC-2026-12> ns:violatedRule rule:R-EXC-TELEMETRY .
+
+# Leave cover from MEMO-2026-11
+<https://northstar.example/id/STF-106> ns:coveredBy <https://northstar.example/id/STF-118> .

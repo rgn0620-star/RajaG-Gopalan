@@ -1,0 +1,1322 @@
+[
+  {
+    "sensor_log_id": "SENS-9001",
+    "shipment_id": "SHP-9001",
+    "lot_id": "LOT-NB-4419",
+    "product_id": "PRD-101",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 2.2,
+    "max_recorded_c": 6.1,
+    "peak_excursion_c": 5.4,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      2.2,
+      6.1,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9002",
+    "shipment_id": "SHP-9002",
+    "lot_id": "LOT-NB-5102",
+    "product_id": "PRD-201",
+    "required_band_c": [
+      -80.0,
+      -60.0
+    ],
+    "prior_lot_excursion_hours": 2.8,
+    "current_leg_excursion_hours": 1.8,
+    "min_recorded_c": -74.0,
+    "max_recorded_c": -54.2,
+    "peak_excursion_c": -54.2,
+    "sensor_status": "EXCURSION_ALERT",
+    "sample_readings_c": [
+      -70.0,
+      -74.0,
+      -54.2,
+      -70.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9003",
+    "shipment_id": "SHP-9003",
+    "lot_id": "LOT-NB-6001",
+    "product_id": "PRD-302",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 3.1,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 4.8,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      3.1,
+      5.9,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9004",
+    "shipment_id": "SHP-9004",
+    "lot_id": "LOT-NB-1113",
+    "product_id": "PRD-104",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 9.5,
+    "min_recorded_c": 3.2,
+    "max_recorded_c": 19.4,
+    "peak_excursion_c": 19.4,
+    "sensor_status": "TERMINAL_EXCURSION",
+    "sample_readings_c": [
+      5.0,
+      3.2,
+      19.4,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9005",
+    "shipment_id": "SHP-9005",
+    "lot_id": "LOT-NB-5512",
+    "product_id": "PRD-103",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 2.5,
+    "min_recorded_c": 2.8,
+    "max_recorded_c": 11.2,
+    "peak_excursion_c": 11.2,
+    "sensor_status": "MINOR_EXCURSION",
+    "sample_readings_c": [
+      5.0,
+      2.8,
+      11.2,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9006",
+    "shipment_id": "SHP-9006",
+    "lot_id": "LOT-NB-5501",
+    "product_id": "PRD-501",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.0,
+    "max_recorded_c": 22.5,
+    "peak_excursion_c": 21.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.0,
+      22.5,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9007",
+    "shipment_id": "SHP-9007",
+    "lot_id": "LOT-NB-3303",
+    "product_id": "PRD-303",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 18.8,
+    "max_recorded_c": 21.9,
+    "peak_excursion_c": 20.5,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      18.8,
+      21.9,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9008",
+    "shipment_id": "SHP-9008",
+    "lot_id": "LOT-NB-7001",
+    "product_id": "PRD-401",
+    "required_band_c": [
+      -80.0,
+      -65.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 2.4,
+    "min_recorded_c": -75.0,
+    "max_recorded_c": -58.5,
+    "peak_excursion_c": -58.5,
+    "sensor_status": "TERMINAL_EXCURSION",
+    "sample_readings_c": [
+      -72.5,
+      -75.0,
+      -58.5,
+      -72.5
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9009",
+    "shipment_id": "SHP-9009",
+    "lot_id": "LOT-NB-1119",
+    "product_id": "PRD-108",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 1.2,
+    "min_recorded_c": -1.2,
+    "max_recorded_c": 4.8,
+    "peak_excursion_c": 4.1,
+    "sensor_status": "FREEZE_BREACH",
+    "sample_readings_c": [
+      5.0,
+      -1.2,
+      4.8,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9010",
+    "shipment_id": "SHP-9010",
+    "lot_id": "LOT-NB-5104",
+    "product_id": "PRD-201",
+    "required_band_c": [
+      -80.0,
+      -60.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": -72.5,
+    "max_recorded_c": -67.8,
+    "peak_excursion_c": -70.1,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      -70.0,
+      -72.5,
+      -67.8,
+      -70.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9011",
+    "shipment_id": "SHP-9011",
+    "lot_id": "LOT-NB-3305",
+    "product_id": "PRD-305",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 3.4,
+    "max_recorded_c": 6.2,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      3.4,
+      6.2,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9012",
+    "shipment_id": "SHP-9012",
+    "lot_id": "LOT-NB-4421",
+    "product_id": "PRD-101",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 3.0,
+    "max_recorded_c": 5.8,
+    "peak_excursion_c": 4.7,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      3.0,
+      5.8,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9013",
+    "shipment_id": "SHP-9013",
+    "lot_id": "LOT-NB-3301",
+    "product_id": "PRD-301",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 18.5,
+    "max_recorded_c": 21.4,
+    "peak_excursion_c": 20.1,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      18.5,
+      21.4,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9014",
+    "shipment_id": "SHP-9014",
+    "lot_id": "LOT-NB-5504",
+    "product_id": "PRD-502",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 3.8,
+    "max_recorded_c": 6.9,
+    "peak_excursion_c": 5.2,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      3.8,
+      6.9,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9015",
+    "shipment_id": "SHP-9015",
+    "lot_id": "LOT-NB-1111",
+    "product_id": "PRD-102",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 5.5,
+    "min_recorded_c": 3.1,
+    "max_recorded_c": 14.2,
+    "peak_excursion_c": 14.2,
+    "sensor_status": "EXCURSION_ALERT",
+    "sample_readings_c": [
+      5.0,
+      3.1,
+      14.2,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9016",
+    "shipment_id": "SHP-9016",
+    "lot_id": "LOT-NB-7002",
+    "product_id": "PRD-402",
+    "required_band_c": [
+      -196.0,
+      -150.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": -184.0,
+    "max_recorded_c": -165.0,
+    "peak_excursion_c": -172.0,
+    "sensor_status": "TELEMETRY_GAP_6H",
+    "sample_readings_c": [
+      -173.0,
+      -184.0,
+      -165.0,
+      -173.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9017",
+    "shipment_id": "SHP-9017",
+    "lot_id": "LOT-NB-5506",
+    "product_id": "PRD-502",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 3.6,
+    "max_recorded_c": 6.4,
+    "peak_excursion_c": 5.1,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      3.6,
+      6.4,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9018",
+    "shipment_id": "SHP-9018",
+    "lot_id": "LOT-NB-1115",
+    "product_id": "PRD-105",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 3.2,
+    "max_recorded_c": 6.0,
+    "peak_excursion_c": 4.9,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      3.2,
+      6.0,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9019",
+    "shipment_id": "SHP-9019",
+    "lot_id": "LOT-NB-4420",
+    "product_id": "PRD-101",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 3.0,
+    "min_recorded_c": 3.0,
+    "max_recorded_c": 11.0,
+    "peak_excursion_c": 11.0,
+    "sensor_status": "MINOR_EXCURSION",
+    "sample_readings_c": [
+      5.0,
+      3.0,
+      11.0,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9020",
+    "shipment_id": "SHP-9020",
+    "lot_id": "LOT-NB-2202",
+    "product_id": "PRD-203",
+    "required_band_c": [
+      -25.0,
+      -15.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 7.2,
+    "min_recorded_c": -21.0,
+    "max_recorded_c": -9.5,
+    "peak_excursion_c": -9.5,
+    "sensor_status": "TERMINAL_EXCURSION",
+    "sample_readings_c": [
+      -20.0,
+      -21.0,
+      -9.5,
+      -20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9021",
+    "shipment_id": "SHP-9021",
+    "lot_id": "LOT-NB-1110",
+    "product_id": "PRD-102",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 9.5,
+    "min_recorded_c": 3.4,
+    "max_recorded_c": 13.8,
+    "peak_excursion_c": 13.8,
+    "sensor_status": "TERMINAL_EXCURSION",
+    "sample_readings_c": [
+      5.0,
+      3.4,
+      13.8,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9022",
+    "shipment_id": "SHP-9022",
+    "lot_id": "LOT-NB-5503",
+    "product_id": "PRD-501",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.5,
+    "max_recorded_c": 24.0,
+    "peak_excursion_c": 22.1,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      24.0,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9023",
+    "shipment_id": "SHP-9023",
+    "lot_id": "LOT-NB-1114",
+    "product_id": "PRD-104",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 3.5,
+    "max_recorded_c": 5.7,
+    "peak_excursion_c": 4.8,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      3.5,
+      5.7,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9024",
+    "shipment_id": "SHP-9024",
+    "lot_id": "LOT-NB-2203",
+    "product_id": "PRD-204",
+    "required_band_c": [
+      -25.0,
+      -15.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": -21.5,
+    "max_recorded_c": -17.1,
+    "peak_excursion_c": -19.2,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      -20.0,
+      -21.5,
+      -17.1,
+      -20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9025",
+    "shipment_id": "SHP-9025",
+    "lot_id": "LOT-NB-3304",
+    "product_id": "PRD-304",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 22.1,
+    "peak_excursion_c": 20.8,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.2,
+      22.1,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9026",
+    "shipment_id": "SHP-9026",
+    "lot_id": "LOT-NB-4420",
+    "product_id": "PRD-101",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9027",
+    "shipment_id": "SHP-9027",
+    "lot_id": "LOT-NB-2201",
+    "product_id": "PRD-202",
+    "required_band_c": [
+      -80.0,
+      -60.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": -70.8,
+    "max_recorded_c": -69.1,
+    "peak_excursion_c": -70.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      -70.0,
+      -70.5,
+      -69.4,
+      -70.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9028",
+    "shipment_id": "SHP-9028",
+    "lot_id": "LOT-NB-1112",
+    "product_id": "PRD-103",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9029",
+    "shipment_id": "SHP-9029",
+    "lot_id": "LOT-NB-5503",
+    "product_id": "PRD-501",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 20.9,
+    "peak_excursion_c": 20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      20.6,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9030",
+    "shipment_id": "SHP-9030",
+    "lot_id": "LOT-NB-1117",
+    "product_id": "PRD-106",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9031",
+    "shipment_id": "SHP-9031",
+    "lot_id": "LOT-NB-5507",
+    "product_id": "PRD-503",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 20.9,
+    "peak_excursion_c": 20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      20.6,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9032",
+    "shipment_id": "SHP-9032",
+    "lot_id": "LOT-NB-5506",
+    "product_id": "PRD-502",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9033",
+    "shipment_id": "SHP-9033",
+    "lot_id": "LOT-NB-1118",
+    "product_id": "PRD-107",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9034",
+    "shipment_id": "SHP-9034",
+    "lot_id": "LOT-NB-1110",
+    "product_id": "PRD-102",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9035",
+    "shipment_id": "SHP-9035",
+    "lot_id": "LOT-NB-1116",
+    "product_id": "PRD-105",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9036",
+    "shipment_id": "SHP-9036",
+    "lot_id": "LOT-NB-5510",
+    "product_id": "PRD-505",
+    "required_band_c": [
+      -20.0,
+      45.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 11.7,
+    "max_recorded_c": 13.4,
+    "peak_excursion_c": 12.5,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      12.5,
+      12.0,
+      13.1,
+      12.5
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9037",
+    "shipment_id": "SHP-9037",
+    "lot_id": "LOT-NB-4422",
+    "product_id": "PRD-101",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9038",
+    "shipment_id": "SHP-9038",
+    "lot_id": "LOT-NB-5508",
+    "product_id": "PRD-504",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 20.9,
+    "peak_excursion_c": 20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      20.6,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9039",
+    "shipment_id": "SHP-9039",
+    "lot_id": "LOT-NB-2204",
+    "product_id": "PRD-205",
+    "required_band_c": [
+      -80.0,
+      -60.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": -70.8,
+    "max_recorded_c": -69.1,
+    "peak_excursion_c": -70.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      -70.0,
+      -70.5,
+      -69.4,
+      -70.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9040",
+    "shipment_id": "SHP-9040",
+    "lot_id": "LOT-NB-3306",
+    "product_id": "PRD-306",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 20.9,
+    "peak_excursion_c": 20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      20.6,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9041",
+    "shipment_id": "SHP-9041",
+    "lot_id": "LOT-NB-1110",
+    "product_id": "PRD-102",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9042",
+    "shipment_id": "SHP-9042",
+    "lot_id": "LOT-NB-5502",
+    "product_id": "PRD-501",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 20.9,
+    "peak_excursion_c": 20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      20.6,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9043",
+    "shipment_id": "SHP-9043",
+    "lot_id": "LOT-NB-5508",
+    "product_id": "PRD-504",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 20.9,
+    "peak_excursion_c": 20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      20.6,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9044",
+    "shipment_id": "SHP-9044",
+    "lot_id": "LOT-NB-5514",
+    "product_id": "PRD-108",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9045",
+    "shipment_id": "SHP-9045",
+    "lot_id": "LOT-NB-2202",
+    "product_id": "PRD-203",
+    "required_band_c": [
+      -25.0,
+      -15.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": -20.8,
+    "max_recorded_c": -19.1,
+    "peak_excursion_c": -20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      -20.0,
+      -20.5,
+      -19.4,
+      -20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9046",
+    "shipment_id": "SHP-9046",
+    "lot_id": "LOT-NB-5511",
+    "product_id": "PRD-506",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 20.9,
+    "peak_excursion_c": 20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      20.6,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9047",
+    "shipment_id": "SHP-9047",
+    "lot_id": "LOT-NB-5513",
+    "product_id": "PRD-106",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9048",
+    "shipment_id": "SHP-9048",
+    "lot_id": "LOT-NB-5502",
+    "product_id": "PRD-501",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 20.9,
+    "peak_excursion_c": 20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      20.6,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9049",
+    "shipment_id": "SHP-9049",
+    "lot_id": "LOT-NB-5503",
+    "product_id": "PRD-501",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 20.9,
+    "peak_excursion_c": 20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      20.6,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9050",
+    "shipment_id": "SHP-9050",
+    "lot_id": "LOT-NB-4401",
+    "product_id": "PRD-403",
+    "required_band_c": [
+      -80.0,
+      -65.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": -73.3,
+    "max_recorded_c": -71.6,
+    "peak_excursion_c": -72.5,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      -72.5,
+      -73.0,
+      -71.9,
+      -72.5
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9051",
+    "shipment_id": "SHP-9051",
+    "lot_id": "LOT-NB-1112",
+    "product_id": "PRD-103",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9052",
+    "shipment_id": "SHP-9052",
+    "lot_id": "LOT-NB-4420",
+    "product_id": "PRD-101",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9053",
+    "shipment_id": "SHP-9053",
+    "lot_id": "LOT-NB-5508",
+    "product_id": "PRD-504",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 20.9,
+    "peak_excursion_c": 20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      20.6,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9054",
+    "shipment_id": "SHP-9054",
+    "lot_id": "LOT-NB-1110",
+    "product_id": "PRD-102",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9055",
+    "shipment_id": "SHP-9055",
+    "lot_id": "LOT-NB-1118",
+    "product_id": "PRD-107",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9056",
+    "shipment_id": "SHP-9056",
+    "lot_id": "LOT-NB-4421",
+    "product_id": "PRD-101",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9057",
+    "shipment_id": "SHP-9057",
+    "lot_id": "LOT-NB-3302",
+    "product_id": "PRD-301",
+    "required_band_c": [
+      15.0,
+      25.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 19.2,
+    "max_recorded_c": 20.9,
+    "peak_excursion_c": 20.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      20.0,
+      19.5,
+      20.6,
+      20.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9058",
+    "shipment_id": "SHP-9058",
+    "lot_id": "LOT-NB-1115",
+    "product_id": "PRD-105",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9059",
+    "shipment_id": "SHP-9059",
+    "lot_id": "LOT-NB-6003",
+    "product_id": "PRD-302",
+    "required_band_c": [
+      2.0,
+      8.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 4.2,
+    "max_recorded_c": 5.9,
+    "peak_excursion_c": 5.0,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      5.0,
+      4.5,
+      5.6,
+      5.0
+    ]
+  },
+  {
+    "sensor_log_id": "SENS-9060",
+    "shipment_id": "SHP-9060",
+    "lot_id": "LOT-NB-5509",
+    "product_id": "PRD-505",
+    "required_band_c": [
+      -20.0,
+      45.0
+    ],
+    "prior_lot_excursion_hours": 0.0,
+    "current_leg_excursion_hours": 0.0,
+    "min_recorded_c": 11.7,
+    "max_recorded_c": 13.4,
+    "peak_excursion_c": 12.5,
+    "sensor_status": "OK",
+    "sample_readings_c": [
+      12.5,
+      12.0,
+      13.1,
+      12.5
+    ]
+  }
+]

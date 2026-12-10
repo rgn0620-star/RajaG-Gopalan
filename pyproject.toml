@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "northstar-pilot"
+version = "0.1.0"
+description = "Northstar BioLogistics ops assistant pilot: knowledge graph + SHACL gates + ODRL + PROV-O"
+requires-python = ">=3.10"
+
+[project.scripts]
+northstar = "northstar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

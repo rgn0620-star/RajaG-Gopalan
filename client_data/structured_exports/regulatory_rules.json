@@ -1,0 +1,23 @@
+{
+  "reference_date": "2026-12-01",
+  "jurisdictions": {
+    "US": {
+      "authority": "FDA / DEA",
+      "controlled_substance_rules": "Facility-level active DEA registration required; shipping to an unverified address or expired facility DEA is a federal violation even if parent hospital network DEA is active.",
+      "excursion_rule": "Follow product stability handbook cumulative limits; any freeze (<0C) on 2-8C biologics is immediate terminal breach.",
+      "record_retention_years": 7
+    },
+    "EU": {
+      "authority": "EMA / EU-GDP (2013/C 343/01)",
+      "controlled_substance_rules": "Active GDP/national narcotics licence mandatory; strict chain-of-custody.",
+      "excursion_rule": "EU-GDP Stricter Override: ANY excursion > 4.0 hours on 2-8C biologics requires Qualified Person (QP) documented sign-off even if global stability handbook allows 8-12h.",
+      "record_retention_years": 10
+    },
+    "IN": {
+      "authority": "CDSCO (Drugs & Cosmetics Rules)",
+      "controlled_substance_rules": "Active Form 20B/21B and Schedule-X/CDSCO licence required per facility.",
+      "excursion_rule": "Follow product stability handbook cumulative limits; mandatory QA quarantine review on any recall-linked lot.",
+      "record_retention_years": 5
+    }
+  }
+}

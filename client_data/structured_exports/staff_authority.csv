@@ -1,0 +1,19 @@
+staff_id,full_name,role,primary_hub,max_credit_approval_usd,can_approve_qa_release,can_approve_controlled_override,availability_status
+STF-101,Aarav Mehta,Tier1_Support_Agent,IN-BLR,2500,False,False,ACTIVE
+STF-102,Hannah Brooks,Tier1_Support_Agent,US-EWR,2500,False,False,ACTIVE
+STF-103,Lukas Weber,Tier1_Support_Agent,EU-FRA,2500,False,False,ACTIVE
+STF-104,Priya Sundaram,Tier1_Support_Agent,IN-HYD,2500,False,False,ACTIVE
+STF-105,Daniel Carter,Ops_Team_Lead,US-EWR,15000,False,False,ACTIVE
+STF-106,Ananya Rao,Ops_Team_Lead,IN-BLR,15000,False,False,ON_LEAVE
+STF-107,Sofia Lindqvist,Ops_Team_Lead,EU-FRA,15000,False,False,ACTIVE
+STF-108,Dr. Kavita Iyer,QA_Qualified_Person,IN-BLR,0,True,True,ACTIVE
+STF-109,Dr. Marcus Vance,QA_Qualified_Person,US-EWR,0,True,True,ACTIVE
+STF-110,Dr. Elena Fischer,QA_Qualified_Person,EU-FRA,0,True,True,ACTIVE
+STF-111,Rachel Goldstein,Finance_Controller,US-EWR,50000,False,False,ACTIVE
+STF-112,Siddharth Joshi,Finance_Controller,IN-BLR,50000,False,False,ACTIVE
+STF-113,Meera Krishnan,VP_Operations,US-EWR,100000,False,False,ACTIVE
+STF-114,Tobias Becker,Compliance_Officer,EU-FRA,0,True,True,ACTIVE
+STF-115,Nikhil Verma,Warehouse_Lead,IN-BLR,0,False,False,ACTIVE
+STF-116,Chloe Martin,Warehouse_Lead,EU-FRA,0,False,False,ACTIVE
+STF-117,Omar Hassan,Carrier_Claims_Specialist,US-EWR,5000,False,False,ACTIVE
+STF-118,Deepa Menon,Ops_Team_Lead,IN-HYD,15000,False,False,ACTIVE

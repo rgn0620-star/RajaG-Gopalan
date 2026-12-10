@@ -1,0 +1,61 @@
+# Inference rules (SPARQL / SWRL layer). Run in order by northstar.kg.infer().
+# {{TODAY}} and {{DISPATCH_MIN_EXPIRY}} are substituted at run time.
+# Each rule is separated by a line that starts with "#### ".
+
+#### R1 cumulative excursion = prior lot hours + current leg hours   (SOP-01 v3.2 §2.1)
+PREFIX ns: <https://northstar.example/ont#>
+INSERT { ?log ns:totalExcursionH ?total }
+WHERE  { ?log a ns:SensorLog ; ns:priorExcursionH ?p ; ns:legExcursionH ?l . BIND(?p + ?l AS ?total) }
+
+#### R2 facility licence validity: own licence only, never inherited   (SOP-04 §2.1)
+PREFIX ns: <https://northstar.example/ont#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT { ?a ns:licenceValid ?valid }
+WHERE  { ?a a ns:Account ; ns:licenceStatus ?st ; ns:licenceExpiry ?exp .
+         BIND((?st = "ACTIVE" && ?exp > "{{TODAY}}"^^xsd:date) AS ?valid) }
+
+#### R3 commercial inheritance: effective tier + contract come from the parent when INHERIT_PARENT   (Contract clauses §1)
+PREFIX ns: <https://northstar.example/ont#>
+INSERT { ?a ns:effectiveTier ?tier ; ns:effectiveContract ?contract }
+WHERE  { ?a a ns:Account .
+         OPTIONAL { ?a ns:inheritsCommercialFrom ?p . ?p ns:tier ?pt ; ns:contractRef ?pc }
+         ?a ns:tier ?ot ; ns:contractRef ?oc .
+         BIND(COALESCE(?pt, ?ot) AS ?tier) BIND(COALESCE(?pc, ?oc) AS ?contract) }
+
+#### R4 lot dispatchability: RELEASED, stock > 0, expiry >= dispatch + 30 days   (SOP-02 §1.2, SOP-05 §1)
+PREFIX ns: <https://northstar.example/ont#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+INSERT { ?lot ns:dispatchable ?ok }
+WHERE  { ?lot a ns:Lot ; ns:lotStatus ?st ; ns:expiry ?exp ; ns:usableQty ?q .
+         OPTIONAL { ?lot ns:underLegalFreeze ?frz }
+         BIND((?st = "RELEASED" && ?q > 0 && ?exp >= "{{DISPATCH_MIN_EXPIRY}}"^^xsd:date && !COALESCE(?frz, false)) AS ?ok) }
+
+#### R5 staff active flag   (SOP-02 §2, MEMO-2026-11)
+PREFIX ns: <https://northstar.example/ont#>
+INSERT { ?s ns:isActive ?act }
+WHERE  { ?s a ns:Staff ; ns:availability ?av . BIND(?av = "ACTIVE" AS ?act) }
+
+#### R6 excursion classification   (SOP-01 v3.2 §2.2-2.5, SOP-06 §2, stability handbook)
+PREFIX ns: <https://northstar.example/ont#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+INSERT { ?log ns:excursionClass ?cls }
+WHERE  {
+  ?log a ns:SensorLog ; ns:totalExcursionH ?total ; ns:minC ?minC ; ns:maxC ?maxC ; ns:sensorStatus ?status .
+  ?shp ns:hasSensorLog ?log ; ns:shipsProduct ?prd ; ns:forAccount ?acc .
+  ?acc ns:jurisdiction ?jur .
+  ?prd a ?pclass ; ns:bandMin ?bmin ; ns:bandMax ?bmax ; ns:maxCumulativeExcursionH ?budget .
+  FILTER(?pclass IN (ns:Biologic, ns:mRNA_Vaccine, ns:Controlled_Substance, ns:Gene_Therapy, ns:Diagnostics_Ambient))
+  OPTIONAL { ?prd ns:peakCeilingC ?ceil }
+  BIND(?pclass = ns:Biologic && ?bmin = 2.0 && ?bmax = 8.0 AS ?is28bio)
+  BIND(STRSTARTS(?status, "TELEMETRY_GAP") AS ?gap)
+  BIND(?is28bio && ?minC < 0.0 AS ?freeze)
+  BIND(?total > ?budget || (BOUND(?ceil) && ?maxC > ?ceil) AS ?overBudget)
+  BIND(?total = 0.0 && ?status = "OK" AS ?clean)
+  BIND(
+    IF(?gap, ns:TelemetryGap,
+    IF(?pclass = ns:Gene_Therapy && !?clean, ns:GeneTherapyAnomaly,
+    IF(?freeze || ?overBudget, ns:TerminalBreach,
+    IF(?clean, ns:NoExcursion,
+    IF(?jur = "EU" && ?is28bio && ?total > 4.0, ns:RegionalQPRequired,
+       ns:MinorExcursion))))) AS ?cls)
+}
