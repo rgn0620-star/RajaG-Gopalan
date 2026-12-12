@@ -1,6 +1,6 @@
 # Northstar BioLogistics · AI Ops Assistant — Phase-1 Pilot
 
-> 🎥 **Walkthrough video:** _add your Loom / YouTube link here_
+> 🎥 **Walkthrough video:** https://youtu.be/xLUuxpuzyKs?si=SnIxQZpT9xIswLUy
 > 📄 **Scope document:** [SCOPE_DOCUMENT.md](SCOPE_DOCUMENT.md) · 📊 **Eval results:** [eval/results.md](eval/results.md)
 
 A runnable pilot that reads Northstar's incoming tickets and emails, grounds every answer in a knowledge graph built from `client_data/`, and **blocks any unsafe ERP/WMS action before it runs**. Every decision leaves a step-by-step trace that QA can inspect.
